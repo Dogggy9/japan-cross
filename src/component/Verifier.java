@@ -1,3 +1,7 @@
+package component;
+
+import model.Table;
+
 public class Verifier {
     public boolean spot(Table table) {
         return false;

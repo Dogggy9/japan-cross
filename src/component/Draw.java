@@ -1,4 +1,6 @@
+package component;
 
+import model.Table;
 
 public class Draw {
     private final VerifySpot verifySpot;
