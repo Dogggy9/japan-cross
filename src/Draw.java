@@ -1,9 +1,9 @@
 
 
 public class Draw {
-    private VerifySpot verifySpot;
-    private Verifier verifier;
-    private VerifySpace verifySpace;
+    private final VerifySpot verifySpot;
+    private final Verifier verifier;
+    private final VerifySpace verifySpace;
 
     public Draw(VerifySpot verifySpot, Verifier verifier, VerifySpace verifySpace) {
         this.verifySpot = verifySpot;
