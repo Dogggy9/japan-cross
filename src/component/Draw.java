@@ -16,7 +16,7 @@ public class Draw {
     public void start(){
 
         final Table table = new Table();
-        System.out.println("Наверно здесь надо будет вводить цифры");
+        System.out.println("Наверно здесь надо будет вводить цифры ");
         while(true){
             verifySpot.row(table);
             verifySpot.column(table);
