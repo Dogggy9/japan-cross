@@ -7,20 +7,21 @@ public class Draw {
     private final Verifier verifier;
     private final VerifySpace verifySpace;
     private final DataPrinter dataPrinter;
+    private final DataDigital dataDigital;
 
-    public Draw(VerifySpot verifySpot, Verifier verifier, VerifySpace verifySpace, DataPrinter dataPrinter) {
+    public Draw(VerifySpot verifySpot, Verifier verifier, VerifySpace verifySpace, DataPrinter dataPrinter, DataDigital dataDigital) {
         this.verifySpot = verifySpot;
         this.verifier = verifier;
         this.verifySpace = verifySpace;
         this.dataPrinter = dataPrinter;
+        this.dataDigital = dataDigital;
     }
 
     public void start(){
-        int rows = 5;
-        int cols = 5;
+        dataDigital.dataTable();
 
-        final Table table = new Table(rows, cols);
-        table.dataTable();
+        final Table table = new Table(dataDigital.getDataRow(), dataDigital.getDataCol());//(rows, cols);
+        dataDigital.dataTable();
         dataPrinter.printStart(table);
         System.out.println("Наверно здесь надо будет вводить цифры ");
         while(true){

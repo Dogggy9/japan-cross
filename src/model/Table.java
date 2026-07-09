@@ -4,29 +4,39 @@ import java.util.Arrays;
 
 public class Table {
     private final char[][] table;
-    int[][] dataRow;
-    int[][] dataCol;
-    public Table(int rows, int cols) {
-        table = new char[rows][cols];
-        for(int i = 0; i < rows; i++){
-            for(int j = 0; j < cols; j++){
+
+    public int[][] getDataRows() {
+        return dataRow;
+    }
+
+    public int[][] getDataCol() {
+        return dataCol;
+    }
+
+    private int[][] dataRow;
+    private int[][] dataCol;
+
+    public Table(int[][] rows, int[][] cols) {
+        this.dataRow = rows;
+        this.dataCol = cols;
+        int countRows = rows.length;
+        int countCols = cols.length;
+        table = new char[rows.length][cols.length];
+        for(int i = 0; i < countRows; i++){
+            for(int j = 0; j < countCols; j++){
                 table[i][j] = (char) i;
             }
         }
     }
-    public int getRows() {
+    public int getCountRows() {
         return table.length;
     }
-    public int getCols() {
+    public int getCountCols() {
         return table[0].length;
     }
-    public void dataTable(){
 
-        dataRow = new int[][]{{1, 1}, {1}, {1, 1}};
-        dataCol = new int[][]{{1, 1}, {1}, {1, 1}};
-    }
     public boolean isEmpty(final Cell cell) {
-        return table[cell.getRow()][cell.getCol()] == ' ';
+        return table[cell.getRow()][cell.getCol()] == '-';
     }
     public char getSymbol(final Cell cell) {
         return table[cell.getRow()][cell.getCol()];
