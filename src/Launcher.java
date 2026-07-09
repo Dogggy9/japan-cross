@@ -1,11 +1,8 @@
-import component.Draw;
-import component.Verifier;
-import component.VerifySpace;
-import component.VerifySpot;
+import component.*;
 
 public class Launcher {
     public static void main(String[] args) {
-        Draw draw = new Draw(new VerifySpot(), new Verifier(), new VerifySpace());
+        Draw draw = new Draw(new VerifySpot(), new Verifier(), new VerifySpace(), new DataPrinter());
         draw.start();
     }
 }
