@@ -21,10 +21,10 @@ public class Table {
         this.dataCol = cols;
         int countRows = rows.length;
         int countCols = cols.length;
-        table = new char[rows.length][cols.length];
+        table = new char[countRows][countCols];
         for(int i = 0; i < countRows; i++){
             for(int j = 0; j < countCols; j++){
-                table[i][j] = (char) i;
+                table[i][j] = '.';
             }
         }
     }

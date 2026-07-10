@@ -20,12 +20,13 @@ public class Draw {
     public void start(){
         dataDigital.dataTable();
 
-        final Table table = new Table(dataDigital.getDataRow(), dataDigital.getDataCol());//(rows, cols);
+        final Table table = new Table(dataDigital.getDataRow(), dataDigital.getDataCol());
         dataDigital.dataTable();
         dataPrinter.printStart(table);
         System.out.println("Наверно здесь надо будет вводить цифры ");
+        verifySpot.first(table);
         while(true){
-            verifySpot.row(table);
+//            verifySpot.row(table);
             verifySpot.column(table);
             if (verifier.spot(table)){
                 break;
