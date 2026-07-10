@@ -28,9 +28,9 @@ public class DataPrinter {
             }
             System.out.println("-");
             for (int j = 0; j < table.getCountCols(); j++) {
-                System.out.print(table.getSymbol(new Cell(i, j)));
+                System.out.print("|"+table.getSymbol(new Cell(i, j)));
             }
-            System.out.println();
+            System.out.println("|");
         }
         for (int j = 0; j < table.getCountCols(); j++) {
             System.out.print("--");
