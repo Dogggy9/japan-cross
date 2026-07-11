@@ -25,6 +25,8 @@ public class Draw {
         dataPrinter.printStart(table);
         System.out.println("Наверно здесь надо будет вводить цифры ");
         verifySpot.first(table);
+        verifySpot.second(table);
+        dataPrinter.printEnd(table);
         while(true){
 //            verifySpot.row(table);
             verifySpot.column(table);

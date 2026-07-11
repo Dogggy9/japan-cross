@@ -14,9 +14,10 @@ public class DataDigital {
     }
 
     public void dataTable() {
-        dataRow = new int[][]{{1},
+        dataRow = new int[][]{{1,3},
                               {2},
-                              {3}};
-        dataCol = new int[][]{{3}, {2}, {1}};
+                              {3,1},
+                            {1}};
+        dataCol = new int[][]{{3}, {2}, {1,1}, {1}, {1,2}};
     }
 }
