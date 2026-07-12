@@ -15,7 +15,7 @@ public class VerifySpot {
         int countCols = table.getCountCols();
         // цифры по рядам и столбцам
         int[][] dataRows = table.getDataRows();
-        int[][] dataCols = table.getDataCol();
+        int[][] dataCols = table.getDataCols();
         // цикл по рядам
         for (int i = 0; i < countRows; i++) {
             // цикл по клеткам в ряду
@@ -55,39 +55,39 @@ public class VerifySpot {
         int countCols = table.getCountCols();
         // цифры по рядам и столбцам
         int[][] dataRows = table.getDataRows();
-        int[][] dataCols = table.getDataCol();
+        int[][] dataCols = table.getDataCols();
 
         // цикл по рядам
-        for (int x = 0; x < countRows; x++) {
-            metod1(countCols, dataRows, x);
+        for (int x = 0; x < countRows-table.getMaxRows(); x++) {
+            metod1(countCols, dataRows, x,table.getMaxRows());
             if (maxDigit > 0) {
                 for (int y = 0; y < maxDigit; y++) {
-                    table.setSymbol(new Cell(x, y + countCols / 2), 'X');
-                    table.setSymbol(new Cell(x, countCols - (y + 1) - countCols / 2), 'X');
+                    table.setSymbol(new Cell(x+table.getMaxRows(), y+table.getMaxCols() + (countCols-table.getMaxCols() )/ 2), 'X');
+                    table.setSymbol(new Cell(x+table.getMaxRows(), (countCols ) - (y + 1) - (countCols-table.getMaxCols() ) / 2), 'X');
                 }
             }
         }
 
         // цикл по столбцам
-        for (int y = 0; y < countCols; y++) {
-            metod1(countRows, dataCols, y);
+        for (int y = 0; y < countCols-table.getMaxCols(); y++) {
+            metod1(countRows, dataCols, y, table.getMaxCols());
             if (maxDigit > 0) {
                 for (int x = 0; x < maxDigit; x++) {
-                    table.setSymbol(new Cell(x + countRows / 2, y), 'X');
-                    table.setSymbol(new Cell(countRows - (x + 1) - countRows / 2, y), 'X');
+                    table.setSymbol(new Cell(x+table.getMaxRows() + (countRows-table.getMaxRows()) / 2, y+table.getMaxCols()), 'X');
+                    table.setSymbol(new Cell((countRows) - (x + 1) - (countRows-table.getMaxRows()) / 2, y+table.getMaxCols()), 'X');
                 }
             }
         }
     }
 
-    private void metod1(int countCols, int[][] dataRows, int x) {
+    private void metod1(int countCols, int[][] dataRows, int x, int maxRows) {
         max = 0;
-        for (int y = 0; y <= dataRows[x].length - 1; y++) {
+        for (int y = 0; y < dataRows[x].length; y++) {
             if (dataRows[x][y] > max) {
                 max = dataRows[x][y];
             }
         }
-        maxDigit = max - countCols / 2;
+        maxDigit = max - (countCols-maxRows) / 2;
     }
 
     public void second(Table table) {
@@ -96,25 +96,25 @@ public class VerifySpot {
         int countCols = table.getCountCols();
         // цифры по рядам и столбцам
         int[][] dataRows = table.getDataRows();
-        int[][] dataCols = table.getDataCol();
+        int[][] dataCols = table.getDataCols();
 
-        for (int x = 0; x < countRows; x++) {
+        for (int x = 0; x < countRows-table.getMaxRows(); x++) {
             int sum = 0;
             for (int y = 0; y < dataRows[x].length; y++) {
                 sum += dataRows[x][y];
             }
             sum += dataRows[x].length - 1;
-            if (sum == table.getCountCols()) {
+            if (sum == countCols-table.getMaxCols()) {
                 int k = 0;
                 int n = 0;
                 for (int countDataRows = 0; countDataRows < dataRows[x].length; countDataRows++) {
                     for (int y = 0; y < dataRows[x][countDataRows]; y++) {
-                        table.setSymbol(new Cell(x, y + k), 'X');
+                        table.setSymbol(new Cell(x+table.getMaxRows(), y + k+table.getMaxCols()), 'X');
                     }
                     k += dataRows[x][countDataRows];
                     n++;
                     if (n < dataRows[x].length) {
-                        table.setSymbol(new Cell(x, k), ' ');
+                        table.setSymbol(new Cell(x+table.getMaxRows(), k+table.getMaxCols()), ' ');
                         k++;
                     }
 
@@ -122,24 +122,24 @@ public class VerifySpot {
             }
         }
 
-        for (int v = 0; v < countCols; v++) {
+        for (int v = 0; v < countCols-table.getMaxCols(); v++) {
             int sum = 0;
             for (int u = 0; u < dataCols[v].length; u++) {
                 sum += dataCols[v][u];
             }
 
             sum += dataCols[v].length - 1;
-            if (sum == countRows) {
+            if (sum == countRows-table.getMaxRows()) {
                 int k = 0;
                 int n = 0;
                 for (int countDataCols = 0; countDataCols < dataCols[v].length; countDataCols++) {
                     for (int u = 0; u < dataCols[v][countDataCols]; u++) {
-                        table.setSymbol(new Cell( u + k,v), 'X');
+                        table.setSymbol(new Cell( u + k+table.getMaxRows(),v+table.getMaxCols()), 'X');
                     }
                     k += dataCols[v][countDataCols];
                     n++;
                     if (n < dataCols[v].length) {
-                        table.setSymbol(new Cell( k,v), ' ');
+                        table.setSymbol(new Cell( k+table.getMaxRows(),v+table.getMaxCols()), ' ');
                         k++;
                     }
 

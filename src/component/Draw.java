@@ -22,6 +22,7 @@ public class Draw {
 
         final Table table = new Table(dataDigital.getDataRow(), dataDigital.getDataCol());
         dataDigital.dataTable();
+        table.createTable();
         dataPrinter.printStart(table);
         System.out.println("Наверно здесь надо будет вводить цифры ");
         verifySpot.first(table);
