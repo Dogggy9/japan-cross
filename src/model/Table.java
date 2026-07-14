@@ -8,21 +8,21 @@ public class Table {
     private final int[][] dataRows;
     private final int[][] dataCols;
 
-    public int getMaxRows() {
-        return maxRows;
-    }
-
-    public int getMaxCols() {
-        return maxCols;
-    }
+//    private final char[][] table = new char[this.dataRows.length][this.dataCols.length]
 
     private int maxRows = 0;
     private int maxCols = 0;
 
+    public int getMaxRows() {
+        return maxRows;
+    }
+    public int getMaxCols() {
+        return maxCols;
+    }
+
     public int[][] getDataRows() {
         return dataRows;
     }
-
     public int[][] getDataCols() {
         return dataCols;
     }
@@ -30,38 +30,42 @@ public class Table {
     public Table(int[][] dataRows, int[][] dataCols) {
         this.dataRows = dataRows;
         this.dataCols = dataCols;
+        createTable();
     }
 
     public void createTable() {
-        int countRows = dataRows.length;
-        int countCols = dataCols.length;
-        for (int[] dataRow : dataRows) {
-            if (dataRow.length > maxRows) {
-                maxRows = dataRow.length;
-            }
-        }
-        for (int[] dataCol : dataCols) {
-            if (dataCol.length > maxCols) {
-                maxCols = dataCol.length;
-            }
-        }
+        final int COUNTROWS = dataRows.length;
+        final int COUNTCOLS = dataCols.length;
 
-        table = new char[countRows + maxRows][countCols + maxCols];
-        for (int i = 0; i < countRows; i++) {
-            for (int j = 0; j < countCols; j++) {
+        maxRows = maxSizeRowsCols(dataRows, maxRows);
+        maxCols = maxSizeRowsCols(dataCols,maxCols);
+
+        table = new char[COUNTROWS + maxRows][COUNTCOLS + maxCols];
+        for (int i = 0; i < COUNTROWS; i++) {
+            for (int j = 0; j < COUNTCOLS; j++) {
                 table[i + maxRows][j + maxCols] = '.';
             }
         }
-        for (int i = 0; i < countRows; i++) {
-            for (int j = 0; j < getDataRows()[i].length; j++) {
-                table[i + maxCols][j] = (char) (48 + getDataRows()[i][j]);
+
+        drawRowsCols(COUNTROWS, getDataRows(), maxCols, 0);
+        drawRowsCols(COUNTROWS, getDataRows(), 0, maxRows);
+    }
+
+    private void drawRowsCols(int count, int[][] data, int maxCols, int maxRows) {
+        for (int i = 0; i < count; i++) {
+            for (int j = 0; j < data[i].length; j++) {
+                setSymbol(new Cell(i+maxCols, j+maxRows), (char) (48 + data[i][j]));
             }
         }
-        for (int i = 0; i < countCols; i++) {
-            for (int j = 0; j < getDataCols()[i].length; j++) {
-                table[j][i + maxRows] = (char) (48 + getDataCols()[i][j]);
+    }
+
+    private int maxSizeRowsCols(int[][] data, int max) {
+        for (int[] d : data) {
+            if (d.length > max) {
+                max = d.length;
             }
         }
+        return max;
     }
 
     public int getCountRows() {
